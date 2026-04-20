@@ -1,0 +1,164 @@
+{% extends 'leads/base.html' %}
+{% block title %}Dashboard — LeadCRM{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Stat cards -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+  <!-- Total -->
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 transition-all hover:border-slate-700">
+    <div class="flex items-center justify-between mb-4">
+      <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Total Leads</p>
+      <div class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center text-slate-400 border border-slate-700/50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+    </div>
+    <p class="text-3xl font-bold text-white">{{ total }}</p>
+  </div>
+
+  <!-- New -->
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 transition-all hover:border-slate-700">
+    <div class="flex items-center justify-between mb-4">
+      <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">New</p>
+      <div class="w-8 h-8 rounded bg-indigo-500/10 flex items-center justify-center text-indigo-400 border border-indigo-500/20">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      </div>
+    </div>
+    <p class="text-3xl font-bold text-indigo-400">{{ new }}</p>
+  </div>
+
+  <!-- Contacted -->
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 transition-all hover:border-slate-700">
+    <div class="flex items-center justify-between mb-4">
+      <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Contacted</p>
+      <div class="w-8 h-8 rounded bg-blue-500/10 flex items-center justify-center text-blue-400 border border-blue-500/20">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      </div>
+    </div>
+    <p class="text-3xl font-bold text-blue-400">{{ contacted }}</p>
+  </div>
+
+  <!-- Closed -->
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 transition-all hover:border-slate-700">
+    <div class="flex items-center justify-between mb-4">
+      <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Closed</p>
+      <div class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-400 border border-emerald-500/20">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+    </div>
+    <p class="text-3xl font-bold text-emerald-400">{{ closed }}</p>
+  </div>
+
+</div>
+
+<!-- Pipeline + Recent -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+  <!-- Pipeline breakdown -->
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-8">
+    <h2 class="text-sm font-semibold text-white mb-6 flex items-center gap-2">
+      <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+      Pipeline breakdown
+    </h2>
+
+    {% if total %}
+      <!-- New bar -->
+      <div class="mb-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm text-slate-300">New</span>
+          <span class="text-xs font-mono text-slate-500">{{ new }} / {{ total }}</span>
+        </div>
+        <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div class="h-full bg-indigo-500 rounded-full transition-all duration-1000"
+               style="--w: {% widthratio new total 100 %}%; width: var(--w);"></div>
+        </div>
+      </div>
+
+      <!-- Contacted bar -->
+      <div class="mb-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm text-slate-300">Contacted</span>
+          <span class="text-xs font-mono text-slate-500">{{ contacted }} / {{ total }}</span>
+        </div>
+        <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div class="h-full bg-blue-500 rounded-full transition-all duration-1000"
+               style="--w: {% widthratio contacted total 100 %}%; width: var(--w);"></div>
+        </div>
+      </div>
+
+      <!-- Closed bar -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm text-slate-300">Closed</span>
+          <span class="text-xs font-mono text-slate-500">{{ closed }} / {{ total }}</span>
+        </div>
+        <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div class="h-full bg-emerald-500 rounded-full transition-all duration-1000"
+               style="--w: {% widthratio closed total 100 %}%; width: var(--w);"></div>
+        </div>
+      </div>
+
+    {% else %}
+      <div class="flex flex-col items-center justify-center py-10 text-slate-500">
+        <div class="w-12 h-12 rounded bg-slate-800 border border-slate-700 flex items-center justify-center mb-3">
+          <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </div>
+        <p class="text-sm font-medium">No data available</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Conversion summary -->
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-8 flex flex-col justify-between">
+    <h2 class="text-sm font-semibold text-white mb-6 flex items-center gap-2">
+      <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      Conversion rate
+    </h2>
+
+    {% if total %}
+      <!-- Big rate ring visual -->
+      <div class="flex items-center justify-center flex-1 py-4">
+        <div class="relative flex items-center justify-center w-40 h-40">
+          <svg class="w-40 h-40 -rotate-90" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#1e293b" stroke-width="8"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#4f46e5" stroke-width="8"
+                    stroke-dasharray="314"
+                    style="--rate: {{ rate }}; stroke-dashoffset: calc(314 - (314 * var(--rate) / 100)); transition: stroke-dashoffset 1.5s ease;"
+                    stroke-linecap="round"/>
+          </svg>
+          <div class="absolute text-center">
+            <p class="text-3xl font-bold text-white">{{ rate }}%</p>
+            <p class="text-xs text-slate-500 mt-1 uppercase tracking-widest font-medium">closed</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-5 mt-4 grid grid-cols-2 gap-4 text-center">
+        <div>
+          <p class="text-2xl font-bold text-emerald-400">{{ closed }}</p>
+          <p class="text-xs text-slate-500 mt-1 uppercase tracking-wider font-medium">Won</p>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-slate-300">{{ total|add:"-"|add:closed }}</p>
+          <p class="text-xs text-slate-500 mt-1 uppercase tracking-wider font-medium">In progress</p>
+        </div>
+      </div>
+
+    {% else %}
+      <div class="flex flex-col items-center justify-center flex-1 text-slate-500">
+        <p class="text-sm mb-4">Add your first lead to see stats</p>
+        <a href="{% url 'add_lead' %}" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          Add lead
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+
+{% endblock %}
