@@ -32,90 +32,123 @@
   </script>
   <style>
     body { font-family: 'Inter', sans-serif; }
-    
-    /* Nav Links */
-    .nav-link { @apply flex items-center gap-4 px-4 py-2.5 rounded-[10px] text-[13.5px] font-medium transition-all duration-200; }
-    .nav-link.inactive { @apply text-[#8b95a5] hover:text-white hover:bg-white/5; }
-    .nav-link.active { @apply text-[#111827] bg-white shadow-sm font-bold; }
   </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('sidebar');
+      const main = document.querySelector('main');
+      const logo = document.getElementById('sidebar-logo');
+      const profileInfo = document.getElementById('profile-info');
+      const sidebarTexts = document.querySelectorAll('.sidebar-text');
+      const toggleIcon = document.getElementById('toggle-icon');
+      
+      let expanded = true;
+      
+      toggle.addEventListener('click', () => {
+        expanded = !expanded;
+        if (expanded) {
+          sidebar.className = 'h-screen w-64 transition-all duration-300 fixed top-0 left-0 z-20 flex flex-col border-r border-slate-800 bg-slate-900 shadow-xl';
+          main.style.marginLeft = '16rem';
+          logo.classList.remove('w-8');
+          logo.classList.add('w-32');
+          profileInfo.className = 'flex items-center justify-between overflow-hidden transition-all ml-3 w-52 opacity-100';
+          sidebarTexts.forEach(t => t.classList.remove('hidden'));
+          toggleIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7" />';
+        } else {
+          sidebar.className = 'h-screen w-20 transition-all duration-300 fixed top-0 left-0 z-20 flex flex-col border-r border-slate-800 bg-slate-900 shadow-xl';
+          main.style.marginLeft = '5rem';
+          logo.classList.remove('w-32');
+          logo.classList.add('w-8');
+          profileInfo.className = 'w-0 overflow-hidden transition-all opacity-0';
+          sidebarTexts.forEach(t => t.classList.add('hidden'));
+          toggleIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7" />';
+        }
+      });
+    });
+  </script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex selection:bg-indigo-500/30">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex selection:bg-indigo-500/30">
 
   <!-- Sidebar -->
-  <aside class="w-[260px] h-[calc(100vh-2rem)] m-4 rounded-[1.5rem] bg-sidebar flex flex-col fixed top-0 left-0 z-20 shadow-xl overflow-y-auto">
-    
-    <!-- Logo -->
-    <div class="px-6 pt-8 pb-6">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
-          <span class="text-white font-bold text-lg leading-none mt-[-2px]">cl</span>
+  <aside id="sidebar" class="h-screen w-64 transition-all duration-300 fixed top-0 left-0 z-20 flex flex-col border-r border-slate-800 bg-slate-900 shadow-xl">
+    <div class="flex items-center justify-between p-4 pb-2 border-b border-slate-800/50">
+      <div class="flex items-center gap-3 overflow-hidden transition-all w-32" id="sidebar-logo">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-indigo-600/30">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
         </div>
-        <span class="font-bold text-white tracking-wide text-xl">LeadCRM</span>
+        <span class="font-bold text-white text-xl tracking-tight sidebar-text">LeadCRM</span>
       </div>
+      <button id="sidebar-toggle" class="rounded-lg bg-slate-800 p-1.5 hover:bg-slate-700 transition-colors">
+        <svg id="toggle-icon" class="h-6 w-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7" />
+        </svg>
+      </button>
     </div>
 
-    <!-- Nav -->
-    <nav class="flex-1 px-4 space-y-6">
+    <ul class="flex-1 px-3 mt-6 space-y-1">
+      <!-- Main Menu -->
+      <p class="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3 mt-4 sidebar-text">Main Menu</p>
       
-      <!-- Section 1 -->
-      <div>
-        <p class="px-4 text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">Main Menu</p>
-        <div class="space-y-1">
-          <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% else %}inactive{% endif %}">
-            <!-- Grid icon -->
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
-            </svg>
-            Dashboard
-          </a>
-          <a href="{% url 'lead_list' %}" class="nav-link {% if request.resolver_match.url_name == 'lead_list' %}active{% else %}inactive{% endif %}">
-            <!-- Document icon -->
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            Overview
-          </a>
-        </div>
-      </div>
+      <li>
+        <a href="{% url 'dashboard' %}" 
+           class="flex items-center gap-3 px-3 py-3 my-1 font-semibold rounded-lg cursor-pointer transition-all duration-200 relative group {% if request.resolver_match.url_name == 'dashboard' %}bg-indigo-600 text-white shadow-lg shadow-indigo-600/20{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+          <svg class="h-6 w-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+          </svg>
+          <span class="sidebar-text">Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'lead_list' %}" 
+           class="flex items-center gap-3 px-3 py-3 my-1 font-semibold rounded-lg cursor-pointer transition-all duration-200 relative group {% if request.resolver_match.url_name == 'lead_list' %}bg-indigo-600 text-white shadow-lg shadow-indigo-600/20{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+          <svg class="h-6 w-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="sidebar-text">Overview</span>
+        </a>
+      </li>
 
-      <!-- Section 2 -->
-      <div>
-        <p class="px-4 text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">General</p>
-        <div class="space-y-1">
-          <a href="{% url 'add_lead' %}" class="nav-link {% if request.resolver_match.url_name == 'add_lead' %}active{% else %}inactive{% endif %}">
-            <!-- Folder plus icon -->
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-            </svg>
-            Add Lead
-          </a>
-        </div>
-      </div>
-
-    </nav>
+      <!-- General -->
+      <p class="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3 mt-6 sidebar-text">General</p>
+      
+      <li>
+        <a href="{% url 'add_lead' %}" 
+           class="flex items-center gap-3 px-3 py-3 my-1 font-semibold rounded-lg cursor-pointer transition-all duration-200 relative group {% if request.resolver_match.url_name == 'add_lead' %}bg-indigo-600 text-white shadow-lg shadow-indigo-600/20{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+          <svg class="h-6 w-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+          <span class="sidebar-text">Add Lead</span>
+        </a>
+      </li>
+    </ul>
 
     <!-- Footer Profile Card -->
-    <div class="p-4 mt-auto">
-      <div class="bg-white rounded-xl p-3 flex items-center gap-3 shadow-sm">
-        <!-- Placeholder avatar -->
-        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0284c7&color=fff&rounded=true" alt="User Avatar" class="w-10 h-10 rounded-full" />
-        <div class="overflow-hidden">
-          <p class="text-sm font-bold text-slate-900 truncate">Admin User</p>
-          <p class="text-[11px] text-slate-500 font-medium truncate">Administrator</p>
+    <div class="flex border-t border-slate-800 p-3 items-center">
+      <img src="https://ui-avatars.com/api/?background=c7d2fe&color=3730a3&bold=true&name=Admin+User" class="h-10 w-10 rounded-md" alt="Avatar" />
+      <div class="flex items-center justify-between overflow-hidden transition-all ml-3 w-52" id="profile-info">
+        <div class="leading-4">
+          <h4 class="font-semibold text-white">Admin User</h4>
+          <span class="text-xs text-slate-400">admin@gmail.com</span>
         </div>
+        <svg class="h-6 w-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+        </svg>
       </div>
     </div>
   </aside>
 
   <!-- Main content -->
-  <main class="ml-[290px] flex-1 min-h-screen relative">
+  <main class="ml-64 flex-1 min-h-screen relative transition-all duration-300">
     <!-- Top bar -->
-    <header class="sticky top-0 z-10 bg-slate-950/90 backdrop-blur-sm border-b border-slate-800 px-8 py-5 flex items-center justify-between">
-      <h1 class="text-xl font-bold text-slate-100">{% block page_title %}{% endblock %}</h1>
+    <header class="sticky top-0 z-10 bg-white/90 backdrop-blur-md border-b border-slate-200 px-8 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold text-slate-900">{% block page_title %}{% endblock %}</h1>
       <a href="{% url 'add_lead' %}"
-         class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors shadow-sm">
+         class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-all shadow-sm hover:shadow-md">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
         </svg>
         New Lead
       </a>

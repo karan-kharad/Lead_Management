@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-px7hg%#8x-i^a@tfm&3ro7*ti!)@glvelyq5ab86m=9e%*-5*-
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
+AUTH_USER_MODEL = 'leads.CustomUser'
 
 # Application definition
 
